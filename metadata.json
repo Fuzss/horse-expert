@@ -1,10 +1,10 @@
 {
-    "minecraft": "26.3",
+    "minecraft": "26.4",
     "mod": {
         "id": "horseexpert",
         "group": "fuzs.horseexpert",
         "name": "Horse Expert",
-        "version": "26.3.1",
+        "version": "26.4.0",
         "authors": [
             "Fuzs"
         ],
