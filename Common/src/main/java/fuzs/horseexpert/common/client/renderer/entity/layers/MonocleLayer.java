@@ -4,8 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fuzs.horseexpert.common.HorseExpert;
 import fuzs.horseexpert.common.client.init.ModEnumConstants;
 import fuzs.horseexpert.common.client.model.geom.ModModelLayers;
-import fuzs.horseexpert.common.client.renderer.rendertype.ModRenderTypes;
-import fuzs.horseexpert.common.init.ModRegistry;
+import fuzs.horseexpert.common.client.renderer.pipeline.ModRenderPipelines;
+import fuzs.horseexpert.common.init.ModTags;
 import fuzs.horseexpert.common.util.ItemEquipmentHelper;
 import fuzs.puzzleslib.common.api.client.renderer.v2.RenderStateExtraData;
 import net.minecraft.client.model.HumanoidModel;
@@ -76,7 +76,7 @@ public class MonocleLayer<S extends HumanoidRenderState, M extends HumanoidModel
     public static void onExtractEntityRenderState(Entity entity, EntityRenderState entityRenderState, float partialTick) {
         if (entity instanceof LivingEntity livingEntity && entityRenderState instanceof AvatarRenderState) {
             ItemStack itemStack = ItemEquipmentHelper.getEquippedItem(livingEntity,
-                    ModRegistry.INSPECTION_EQUIPMENT_ITEM_TAG);
+                    ModTags.Items.INSPECTION_EQUIPMENT_ITEM_TAG);
             RenderStateExtraData.set(entityRenderState, MONOCLE_ITEM_KEY, itemStack);
         }
     }
@@ -144,8 +144,8 @@ public class MonocleLayer<S extends HumanoidRenderState, M extends HumanoidModel
                                 this.equipmentRenderer.layerTextureLookup.apply(new EquipmentLayerRenderer.LayerTextureKey(
                                         layerType,
                                         layer));
-                RenderType renderType = renderShaderGlint ? ModRenderTypes.armorTranslucentGlint(layerTexture) :
-                        ModRenderTypes.armorTranslucent(layerTexture);
+                RenderType renderType = renderShaderGlint ? ModRenderPipelines.armorTranslucentGlint(layerTexture) :
+                        ModRenderPipelines.armorTranslucent(layerTexture);
                 submitNodeCollector.order(nextOrder++)
                         .submitModel(model,
                                 state,

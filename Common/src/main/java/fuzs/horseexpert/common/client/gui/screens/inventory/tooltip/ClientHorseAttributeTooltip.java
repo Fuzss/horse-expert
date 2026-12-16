@@ -3,9 +3,9 @@ package fuzs.horseexpert.common.client.gui.screens.inventory.tooltip;
 import fuzs.horseexpert.common.world.inventory.tooltip.HorseAttributeTooltip;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -68,7 +68,7 @@ public record ClientHorseAttributeTooltip(@Nullable Item item,
 
         if (this.icon != null) {
             Identifier identifier = Hud.getMobEffectSprite(this.icon);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                     identifier,
                     posX + 1,
                     posY - FIRST_LINE_HEIGHT,

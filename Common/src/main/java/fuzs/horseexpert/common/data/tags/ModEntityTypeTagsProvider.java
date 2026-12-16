@@ -1,6 +1,6 @@
 package fuzs.horseexpert.common.data.tags;
 
-import fuzs.horseexpert.common.init.ModRegistry;
+import fuzs.horseexpert.common.init.ModTags;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -16,7 +16,7 @@ public class ModEntityTypeTagsProvider extends AbstractTagsProvider<EntityType<?
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(ModRegistry.INSPECTABLE_ENTITY_TYPE_TAG)
+        this.tag(ModTags.EntityTypes.INSPECTABLE_ENTITY_TYPE_TAG)
                 .add(EntityTypeIds.HORSE,
                         EntityTypeIds.DONKEY,
                         EntityTypeIds.MULE,

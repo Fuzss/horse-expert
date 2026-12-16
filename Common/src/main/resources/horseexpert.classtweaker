@@ -1,5 +1,6 @@
 classTweaker    v2  official
-accessible	field	net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer	equipmentAssets	Lnet/minecraft/client/resources/model/EquipmentAssetManager;
-accessible	field	net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer	layerTextureLookup	Ljava/util/function/Function;
+accessible  field   net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer  equipmentAssets Lnet/minecraft/client/resources/model/EquipmentAssetManager;
+accessible  field   net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer  layerTextureLookup  Ljava/util/function/Function;
 accessible  class   net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer$LayerTextureKey
 accessible  method  net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer$LayerTextureKey  <init>  (Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/client/resources/model/EquipmentClientInfo$Layer;)V
+accessible  method  net/minecraft/client/renderer/pipeline/RenderPipelines  finishDynamicPipeline   (Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;Ljava/lang/String;ZLnet/minecraft/client/renderer/oit/OitStage;Ljava/util/function/Consumer;Ljava/util/function/Consumer;Ljava/util/function/Consumer;Ljava/lang/String;)Lcom/mojang/blaze3d/pipeline/RenderPipeline;

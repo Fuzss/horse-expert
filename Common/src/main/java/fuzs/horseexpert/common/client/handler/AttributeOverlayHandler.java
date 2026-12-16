@@ -2,11 +2,10 @@ package fuzs.horseexpert.common.client.handler;
 
 import fuzs.horseexpert.common.HorseExpert;
 import fuzs.horseexpert.common.config.ClientConfig;
-import fuzs.horseexpert.common.init.ModRegistry;
+import fuzs.horseexpert.common.init.ModTags;
 import fuzs.horseexpert.common.util.ItemEquipmentHelper;
 import fuzs.horseexpert.common.world.inventory.tooltip.HorseAttributeTooltip;
 import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.TooltipRenderHelper;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -23,7 +22,7 @@ import java.util.List;
 
 public class AttributeOverlayHandler {
 
-    public static void extractRenderState(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public static void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         LivingEntity entity = getInspectableEntity();
         if (entity != null) {
             extractTooltipComponents(guiGraphics, guiGraphics.guiWidth(), guiGraphics.guiHeight(), entity);
@@ -36,11 +35,11 @@ public class AttributeOverlayHandler {
             return null;
         } else if (minecraft.options.getCameraType().isFirstPerson()
                 && minecraft.crosshairPickEntity instanceof LivingEntity entity && minecraft.crosshairPickEntity.is(
-                ModRegistry.INSPECTABLE_ENTITY_TYPE_TAG)) {
+                ModTags.EntityTypes.INSPECTABLE_ENTITY_TYPE_TAG)) {
             if (minecraft.gameMode.getPlayerMode() != GameType.SPECTATOR
                     && minecraft.getCameraEntity() instanceof Player player && !ItemEquipmentHelper.getEquippedItem(
                     player,
-                    ModRegistry.INSPECTION_EQUIPMENT_ITEM_TAG).isEmpty() && (
+                    ModTags.Items.INSPECTION_EQUIPMENT_ITEM_TAG).isEmpty() && (
                     !HorseExpert.CONFIG.get(ClientConfig.class).requiresSneaking || player.isShiftKeyDown())) {
                 if (player.getVehicle() != entity && (!(entity instanceof AbstractHorse abstractHorse)
                         || !HorseExpert.CONFIG.get(ClientConfig.class).mustBeTamed || abstractHorse.isTamed())) {
